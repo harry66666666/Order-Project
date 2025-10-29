@@ -1,0 +1,337 @@
+.order-container {
+  padding: 0;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 标签栏样式 */
+.tabs {
+  display: flex;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab.active {
+  color: #ff5335;
+  font-weight: bold;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80rpx;
+  height: 6rpx;
+  background-color: #ff5335;
+  border-radius: 3rpx;
+}
+
+.badge {
+  position: absolute;
+  top: 15rpx;
+  right: 25%;
+  background-color: #ff5335;
+  color: #fff;
+  font-size: 20rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  line-height: 30rpx;
+  border-radius: 15rpx;
+  padding: 0 8rpx;
+}
+
+/* 订单卡片样式 */
+.order-list {
+  padding: 20rpx;
+}
+
+.order-card {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.restaurant-name {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.order-status {
+  font-size: 28rpx;
+  color: #ff5335;
+}
+
+.order-status.completed {
+  color: #09bb07;
+}
+
+.order-time {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+}
+/* 横向滚动容器 */
+.items-preview-horizontal {
+  width: 100%;
+  white-space: nowrap; /* 禁止换行 */
+  padding: 10px 0;
+}
+
+/* 横向商品容器 */
+.item-container {
+  display: inline-block; /* 关键：实现横向排列 */
+}
+
+/* 单个商品项 */
+.preview-item-horizontal {
+  display: inline-block;
+  width: 100px; 
+  margin-right: 12px;
+  vertical-align: top;
+  text-align: center;
+}
+
+/* 商品图片 */
+.item-image-horizontal {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* 商品名称 */
+.item-name-horizontal {
+  font-size: 12px;
+  color: #333;
+  display: block;
+  white-space: normal;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+.item-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 20rpx;
+}
+.item-image{
+  width: 150rpx;
+  height: 150rpx;
+}
+
+.item-quantity {
+  color: #999;
+}
+
+.more-items {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+  margin-top: 20rpx;
+}
+
+.total-price {
+  font-size: 32rpx;
+  color: #ff5335;
+  font-weight: bold;
+}
+
+.view-detail {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 操作按钮样式 */
+.action-buttons {
+  display: flex;
+  width: 70%;
+}
+
+.btn {
+  margin-left: 20rpx;
+  font-size: 28rpx;
+  border-radius: 50rpx;
+  padding: 0 40rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.cancel-btn {
+  background-color: #fff;
+  color: #666;
+  border: 1rpx solid #ddd;
+}
+
+.pay-btn {
+  background-color: #ff5335;
+  color: #fff;
+}
+
+/* 空订单提示 */
+.empty-orders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100rpx;
+}
+
+.empty-orders image {
+  width: 300rpx;
+  height: 300rpx;
+  margin-bottom: 40rpx;
+}
+
+.empty-orders text {
+  font-size: 28rpx;
+  color: #999;
+}
+.delete-btn {
+  background-color: #f8f8f8;
+  color: #ff4d4f;
+  border: 1px solid #ff4d4f;
+  margin-left: 10px;
+  font-size: 14px;
+  padding: 0 12px;
+  height: 30px;
+  line-height: 30px;
+}
+
+.action-buttons {
+  display: flex;
+  width: 60%;
+  align-items: center;
+}
+.done-item-horizontal {
+  display: inline-block;
+  width: 60px; 
+  margin-right: 12px;
+  vertical-align: top;
+  text-align: center;
+}
+.done-item-image{
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8px;
+}
+/* 批量操作相关样式 */
+.batch-actions {
+  font-size: 10px;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #eee;
+}
+
+.batch-mode-btn {
+  height: 60rpx;
+  text-align: right;
+  padding-right: 0px;
+}
+.btnsel{
+  width: 10rpx;
+  padding-left: 480rpx;
+}
+.btn-selec{
+  padding-right:10rpx ;
+  height: 60rpx;
+  font-size: 25rpx;
+  color: #999;
+}
+
+.batch-mode-btn .btn {
+  font-size: 14px;
+  padding: 5px 10px;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.order-card.selectable {
+  padding-left: 40px;
+  position: relative;
+}
+
+.order-card.selected {
+  background-color: #f0f9eb;
+}
+
+.selection-checkbox {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.deltop{
+  height: 50rpx;
+  display: flex;
+}
+.text1{
+  font-size: 25rpx;
+  margin-top: 15rpx;
+}
+.btn-batch{
+  width: 60%;
+  height: 10rpx;
+  display: flex;
+  margin-top: 0;
+  padding-left: 100rpx;
+}
+.batch-delete-btn {
+  width: 30rpx;
+  height: 50rpx;
+  background-color: #ff4d4f;
+  color: white;
+}
+
+.batch-cancel-btn {
+  height: 50rpx;
+  background-color: #f5f5f5;
+  color: #333;
+}

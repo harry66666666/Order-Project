@@ -1,0 +1,110 @@
+<view class="order-container">
+  <!-- 顶部标签栏保持不变 -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      待支付
+      <text class="badge" wx:if="{{pendingOrders.length > 0}}">{{pendingOrders.length}}</text>
+    </view>
+    <view class="tab {{activeTab === 'completed' ? 'active' : ''}}" bindtap="switchTab" data-tab="completed">
+      已完成
+    </view>
+  </view>
+  <!-- 批量操作栏 -->
+  <view class="batch-actions" wx:if="{{activeTab === 'completed' && isBatchMode}}">
+    <view class="deltop"> <text class="text1">已选择 {{selectedOrders.length}} 个订单</text>
+      <view class="btn-batch"><button class="btn batch-delete-btn" bindtap="batchDeleteOrders">删除</button>
+        <button class="btn batch-cancel-btn" bindtap="toggleBatchMode">取消</button>
+      </view>
+    </view>
+  </view>
+  <!-- 待支付订单列表 -->
+  <view class="order-list" wx:if="{{activeTab === 'pending'}}">
+    <block wx:for="{{pendingOrders}}" wx:key="id">
+      <view class="order-card">
+        <view class="order-header">
+          <view class="restaurant-name">{{item.restaurant}}</view>
+          <view class="order-status">{{item.status}}</view>
+        </view>
+
+        <view class="order-time">{{item.time}}</view>
+
+        <!-- 商品预览部分 -->
+        <scroll-view class="items-preview-horizontal" scroll-x>
+          <view class="item-container">
+            <block wx:for="{{item.items}}" wx:key="id">
+              <view class="preview-item-horizontal">
+                <image class="item-image-horizontal" src="{{item.image}}" mode="aspectFill"></image>
+                <text class="item-name-horizontal">{{item.name}} ×{{item.quantity}}</text>
+              </view>
+            </block>
+          </view>
+        </scroll-view>
+
+        <view wx:if="{{item.items.length > 3}}" class="more-items">
+          等{{item.totalCount}}件商品
+        </view>
+
+        <view class="order-footer">
+          <text class="total-price">¥{{item.totalPrice}}</text>
+
+          <view class="action-buttons">
+            <button class="btn cancel-btn" bindtap="cancelOrder" data-id="{{item.id}}">取消订单</button>
+            <button class="btn pay-btn" bindtap="payOrder" data-id="{{item.id}}">立即支付</button>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{pendingOrders.length === 0}}" class="empty-orders">
+      <image src="/images/empty-order.png" mode="aspectFit"></image>
+      <text>暂无待支付订单</text>
+    </view>
+  </view>
+
+  <!-- 已完成订单列表 -->
+  <view class="order-list" wx:if="{{activeTab === 'completed'}}">
+    <!-- 添加批量选择按钮 -->
+    <view class="batch-mode-btn" wx:if="{{!isBatchMode && completedOrders.length > 0}}">
+      <view class="btnsel"><button class="btn-selec" bindtap="toggleBatchMode">批量删除</button></view>
+    </view>
+
+    <block wx:for="{{completedOrders}}" wx:key="id">
+      <view class="order-card {{isBatchMode ? 'selectable' : ''}} {{selectedOrders.includes(item.id) ? 'selected' : ''}}" bindtap="{{isBatchMode ? 'toggleOrderSelection' : ''}}" data-id="{{item.id}}">
+
+        <view class="order-header">
+          <view class="restaurant-name">{{item.restaurant}}</view>
+          <view class="order-status completed">{{item.status}}</view>
+        </view>
+
+        <view class="order-time">{{item.time}}</view>
+
+        <scroll-view class="items-preview-horizontal" scroll-x>
+          <view class="item-container">
+            <block wx:for="{{item.items}}" wx:key="id">
+              <view class="done-item-horizontal">
+                <image class="done-item-image" src="{{item.image}}" mode="aspectFill"></image>
+                <text class="item-name-horizontal">{{item.name}}</text>
+              </view>
+            </block>
+          </view>
+        </scroll-view>
+
+        <view wx:if="{{item.items.length > 3}}" class="more-items">
+          等{{item.totalCount}}件商品
+        </view>
+
+        <view class="order-footer">
+          <text class="total-price">¥{{item.totalPrice}}</text>
+          <view class="action-buttons" wx:if="{{!isBatchMode}}">
+            <button class="btn delete-btn" bindtap="deleteOrder" data-id="{{item.id}}">删除订单</button>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{completedOrders.length === 0}}" class="empty-orders">
+      <image src="/images/empty-order.png" mode="aspectFit"></image>
+      <text>暂无已完成订单</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,115 @@
+<view class="menu-container">
+  <!-- 顶部餐厅信息 -->
+  <view class="restaurant-header">
+    <view class="restaurant-title">香喷喷私厨（零号大坝店）</view>
+    <view class="restaurant-info">到店堂食</view>
+  </view>
+
+  <!-- 左右布局 -->
+  <view class="menu-layout">
+    <!-- 左侧分类导航 -->
+    <scroll-view class="category-nav" scroll-y>
+      <block wx:for="{{categories}}" wx:key="id">
+        <view class="nav-item {{activeCategory === item.id ? 'active' : ''}}" bindtap="switchCategory" data-id="{{item.id}}">
+          {{item.name}}
+          <text wx:if="{{item.tag}}" class="tag">{{item.tag}}</text>
+        </view>
+      </block>
+    </scroll-view>
+
+    <!-- 右侧菜品列表 -->
+    <scroll-view class="food-list" scroll-y scroll-into-view="{{'food-'+scrollToId}}" bindscroll="onScroll" scroll-with-animation>
+      <block wx:for="{{foods}}" wx:key="id">
+        <view id="food-{{item.categoryId}}" class="category-section">
+          <view class="section-title">{{item.categoryName}}</view>
+          <view class="section-subtitle" wx:if="{{item.subtitle}}">{{item.subtitle}}</view>
+
+          <block wx:for="{{item.items}}" wx:key="id">
+            <view class="food-item">
+              <!-- 文字内容 -->
+              <view class="food-content">
+                <view class="food-header">
+                  <view class="food-name">{{item.name}}</view>
+                  <view class="food-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+                </view>
+                <view class="food-desc">{{item.description}}</view>
+                <view class="food-price-container">
+                  <view class="price-wrapper">
+                    <text class="current-price">¥{{item.price}}</text>
+                  </view>
+                  <view class="price-promotion" wx:if="{{item.promotion && !item.originalPrice}}">{{item.promotion}}</view>
+                </view>
+              </view>
+
+              <!-- 图片和下方的按钮 -->
+              <view class="image-action-container">
+                <image class="food-image" src="{{item.image}}" mode="aspectFill"></image>
+
+                <!-- 加减按钮 - 放在图片下方 -->
+                <view class="action-buttons">
+                  <button class="add-to-cart" bindtap="addToCart" data-id="{{item.id}}">+</button>
+                  <text class="cart-count" wx:if="{{cartItems[item.id] && cartItems[item.id].quantity > 0}}">{{cartItems[item.id].quantity}}</text>
+                  <button class="remove-from-cart" bindtap="removeFromCart" data-id="{{item.id}}" wx:if="{{cartItems[item.id] && cartItems[item.id].quantity > 0}}">-</button>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车栏 -->
+  <view class="cart-bar {{totalCount > 0 ? 'active' : ''}}" bindtap="toggleCartPopup">
+    <view class="cart-icon">
+      <image src="{{totalCount > 0 ? '/images/order.png' : '/images/order.png'}}"></image>
+      <text class="badge" wx:if="{{totalCount > 0}}">{{totalCount}}</text>
+    </view>
+    <view class="cart-info">
+      <text class="price">¥{{totalPrice}}</text>
+    </view>
+    <view class="checkout-btn {{totalCount > 0 ? '' : 'disabled'}}">
+      {{totalCount > 0 ? '去结算' : '未选购商品'}}
+    </view>
+  </view>
+</view>
+
+<!-- 购物车弹窗 -->
+<view class="cart-popup" wx:if="{{showCartPopup}}">
+  <view class="popup-mask" bindtap="toggleCartPopup"></view>
+  <view class="popup-content">
+    <view class="popup-header">
+      <view class="hair">
+        <text class="title1">已选商品</text>
+        <view class="btnclear">
+          <button class="clearcart" bindtap="clearCart">
+            <image src="/images/clearcart.png" class="img1" mode="" />
+          </button>
+        </view>
+      </view>
+      <view class="header-right">
+        <text class="item-count">{{totalCount}}件</text>
+        <text class="total-price">¥{{totalPrice}}</text>
+      </view>
+    </view>
+
+    <scroll-view class="cart-items-scroll" scroll-y>
+      <block wx:for="{{cartItemsList}}" wx:key="id">
+        <view class="cart-item">
+          <image class="item-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="item-info">
+            <text class="item-name">{{item.name}}</text>
+            <view class="price-row">
+              <text class="item-price">¥{{item.formattedSinglePrice}}</text>
+              <text class="item-quantity">×{{item.quantity}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+
+    <view class="popup-footer">
+      <button class="checkout-btn" bindtap="handleCheckout">结算</button>
+    </view>
+  </view>
+</view>

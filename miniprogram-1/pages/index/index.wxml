@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="restaurant-info">
+    <view class="restaurant-name">香喷喷私厨</view>
+    <view class="restaurant-branch">零号大坝店</view>
+    <view class="restaurant-badges">
+      <view class="badge michelin">米其林3星</view>
+      <view class="badge rating">好评率100%</view>
+    </view>
+  </view>
+  <!-- 轮播图区域 -->
+  <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="3000" circular="{{true}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#FF6B81">
+    <block wx:for="{{banners}}" wx:key="id">
+      <swiper-item>
+        <image src="{{item.imageUrl}}" mode="aspectFill" class="banner-image" bindtap="onBannerTap" data-url="{{item.linkUrl}}"></image>
+      </swiper-item>
+    </block>
+  </swiper>
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="navigateToMenu">
+      <image src="/images/icon-menu.png" class="action-icon"></image>
+      <text>进入菜单</text>
+    </view>
+    <view class="action-item" bindtap="navigateToOrder">
+      <image src="/images/icon-order.png" class="action-icon"></image>
+      <text>我的订单</text>
+    </view>
+  </view>
+  <!-- 分类区域 -->
+<view class="category-section">
+  <view class="section-title">美食分类</view>
+  <view class="category-list">
+    <block wx:for="{{categories}}" wx:key="id">
+      <view class="category-item" bindtap="navigateToMenu" data-id="{{item.id}}">
+        <view class="category-icon">
+          <image src="{{item.icon}}" mode="aspectFit" class="category-image"></image>
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+  
+  <!-- 推荐区域 -->
+  <view class="recommend-section">
+    <view class="section-title">今日推荐</view>
+    <view class="recommend-vertical">
+      <block wx:for="{{recommendFoods}}" wx:key="id">
+        <view class="food-item-vertical">
+          <image src="{{item.image}}" mode="aspectFill" class="food-image"></image>
+          <view class="food-info">
+            <text class="food-name">{{item.name}}</text>
+            <view class="price-section">
+              <text class="price">¥{{item.price}}</text>
+              <text class="original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
